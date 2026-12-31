@@ -1,0 +1,119 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "hack/npcs.json",
+ "description": "People and places worth knowing: move tutors, in-game trades, gift Pokémon, shops, people who give items, and items found at a place. Keyed by any label of your own. Nothing is inherited from the base game.",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "$comment": {
+   "type": "string"
+  }
+ },
+ "additionalProperties": {
+  "type": "object",
+  "required": [
+   "id",
+   "kind",
+   "place"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "id": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 999,
+    "description": "Unique, 1-999, never reused or renumbered: the app's link to the entry is built from it."
+   },
+   "kind": {
+    "enum": [
+     "tutor",
+     "trade",
+     "gift",
+     "shop",
+     "item",
+     "found"
+    ],
+    "description": "tutor, trade, gift (also a static encounter: say so in note), shop, item (a person who gives items) or found (items lying at a place)."
+   },
+   "place": {
+    "type": "string",
+    "description": "Town or area."
+   },
+   "spot": {
+    "type": "string",
+    "description": "Building, floor or part of the place."
+   },
+   "name": {
+    "type": "string",
+    "description": "The person's name, if they have one."
+   },
+   "need": {
+    "type": "string",
+    "description": "A condition, e.g. \"After the 4th Gym\"."
+   },
+   "note": {
+    "type": "string"
+   },
+   "who": {
+    "type": "string",
+    "description": "tutor: which Pokémon, in words."
+   },
+   "moves": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "integer"
+    },
+    "description": "tutor: move name → cost (0 when free)."
+   },
+   "pay": {
+    "type": "string",
+    "description": "tutor: the item the cost is counted in. Without it, and without currency, the cost is money."
+   },
+   "currency": {
+    "type": "string",
+    "description": "What prices are in when not money, e.g. \"BP\", \"Coins\"."
+   },
+   "gives": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "description": "trade / gift: the Pokémon received."
+   },
+   "wants": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "description": "trade: the Pokémon asked for."
+   },
+   "wants_text": {
+    "type": "string",
+    "description": "trade: what is asked for, in words, when it is not one Pokémon."
+   },
+   "level": {
+    "type": "integer"
+   },
+   "nick": {
+    "type": "string"
+   },
+   "item": {
+    "type": "string",
+    "description": "trade / gift: the item it holds."
+   },
+   "egg": {
+    "type": "boolean"
+   },
+   "price": {
+    "type": "integer",
+    "description": "gift: what it costs."
+   },
+   "items": {
+    "type": "object",
+    "description": "shop: item name → price, or [price, note]. item / found: item name → a note or null. A TM or HM is written by its label, \"TM05\"."
+   }
+  }
+ }
+}

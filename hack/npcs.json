@@ -1,0 +1,61 @@
+{
+ "$schema": "../schema/npcs.schema.json",
+ "$comment": "Example entries. Nothing here is inherited from the base game: a pack has the NPCs written in this file and no others.",
+ "sample-tutor": {
+  "id": 1,
+  "kind": "tutor",
+  "place": "Example Town",
+  "spot": "House by the pond",
+  "need": "After the first Gym",
+  "moves": {
+   "Sample Strike": 0,
+   "Mimic": 2000
+  }
+ },
+ "sample-trade": {
+  "id": 2,
+  "kind": "trade",
+  "place": "Example Town",
+  "gives": [
+   "Dunsparce"
+  ],
+  "wants": [
+   "Butterfree"
+  ],
+  "level": 12,
+  "nick": "Dunny"
+ },
+ "sample-gift": {
+  "id": 3,
+  "kind": "gift",
+  "place": "Route 1",
+  "name": "Hiker",
+  "gives": [
+   "Testadon"
+  ],
+  "level": 5,
+  "note": "Example of a gift"
+ },
+ "sample-shop": {
+  "id": 4,
+  "kind": "shop",
+  "place": "Example Town",
+  "spot": "Poké Mart",
+  "items": {
+   "Poké Ball": 200,
+   "Sample Charm": [
+    3000,
+    "After the first Gym"
+   ]
+  }
+ },
+ "sample-found": {
+  "id": 5,
+  "kind": "found",
+  "place": "Route 1",
+  "items": {
+   "TM34": "Behind the cut tree",
+   "Potion": null
+  }
+ }
+}

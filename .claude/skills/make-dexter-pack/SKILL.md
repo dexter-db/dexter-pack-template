@@ -60,7 +60,9 @@ python3 scripts/build_pack.py && python3 scripts/check_pack.py dist/*.dexpack
 ## 4. Translate the sources into hack files
 
 One file at a time, in this order: `moves.json`, `abilities.json`, `items.json`, `pokemon.json`,
-`machines.json`, `learnsets.json`, `evolutions.json`, `encounters.json`. Build after each.
+`machines.json`, `learnsets.json`, `evolutions.json`, `encounters.json`, `npcs.json`. Build after each.
+`npcs.json` last: location guides and wikis are its usual source, they are rarely complete, and
+nothing in it is inherited, so say in `notes.md` which kinds it covers.
 
 - Machine-readable source (code, JSON, CSV): write an importer in `importers/` that reads it and
   writes the hack file. Read `importers/README.md`. Pin the source (commit SHA or version) in the

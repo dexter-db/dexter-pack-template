@@ -52,6 +52,7 @@ To try a pack before publishing: Dexter → gear → Packs → Add file → `dis
 | `hack/learnsets.json` | Move lists: replace a list, or add and remove entries. |
 | `hack/evolutions.json` | Changed, added and removed evolutions. |
 | `hack/encounters.json` | Place → method → Pokémon. |
+| `hack/npcs.json` | Tutors, trades, gifts, shops, item givers and items found at a place. |
 | `hack/notes.md` | What the pack does not cover; shown on its page. |
 | `schema/` | A JSON Schema per hack file. Editors that understand `$schema` check as you type. |
 | `scripts/build_pack.py` | `hack/` → `dist/<id>.dexpack`. Also `--show NAME` and `--list games`. |
@@ -88,7 +89,7 @@ Butterfree  (Pokémon, id 12, species 12)
 
 ## What a pack cannot hold yet
 
-Tutors' places, trades, shops and other NPCs; pictures for new Pokémon; a regional Pokédex of the
+Pictures for new Pokémon; a regional Pokédex of the
 hack's own; new types or a changed type chart; battle rules of the hack's own (the damage calculator follows a generation's official
 rules, and the catch calculator the capture routines Dexter has). See the end of [docs/HACK_FILES.md](docs/HACK_FILES.md).
 

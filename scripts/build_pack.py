@@ -28,7 +28,7 @@ args = ap.parse_args()
 
 CUSTOM_FROM = 200001
 SCHEMAS = os.path.join(ROOT, 'schema')
-HACK_FILES = ['pack', 'pokemon', 'moves', 'abilities', 'learnsets', 'machines', 'evolutions', 'encounters', 'items']
+HACK_FILES = ['pack', 'pokemon', 'moves', 'abilities', 'learnsets', 'machines', 'evolutions', 'encounters', 'items', 'npcs']
 # The official games a hack can be based on: identifier -> Dexter's game id (PokéAPI version group).
 GAMES = collections.OrderedDict([
     ('red-blue', 1), ('yellow', 2), ('gold-silver', 3), ('crystal', 4), ('ruby-sapphire', 5), ('emerald', 6), ('firered-leafgreen', 7),
@@ -1042,6 +1042,42 @@ files['hm.json'] = {SVG: [[int(lab[2:]), mv] for lab, mv in sorted(MACH.items(),
 files['breed.json'] = {'g': D_BREED['g'], 's': {str(s): [SPECIES[s]['eg_ids'], SPECIES[s]['gr'] if SPECIES[s]['gr'] is not None else -1] for s in sorted(sp)}}
 files['learn.json'] = {str(m): [[i, 1 << (GEN - 1)] for i in sorted(d)] for m, d in sorted(learn.items())}
 files[f'l{VG}.json'] = lfile
+# ---- NPCs (hack/npcs.json): tutors, trades, gifts, shops, people who give items, items found at a place.
+# Not inherited: the base game's NPCs are not in a pack, since a hack moves them. Each entry has its own id (1-999),
+# never reused, because the app's link to it is the game's id × 1000 + that id.
+npcs_out, npc_ids = [], {}
+TM_ITEM = {x['n']: x['i'] for x in D_ITEMS['list'] if 'tm' in x}  # machines are items too: "TM05"
+def poke_ref(name, where):
+    i = POKE_N.need(name, where)
+    if i is not None and i not in POKE: err(where, f'"{name}" is not in this pack\'s roster.'); return None
+    return i
+def npc_item(name, where): return TM_ITEM[name] if name in TM_ITEM else item_ref(name, where)
+for key, t in entries('npcs').items():
+    w = path('npcs.json', key)
+    if t['id'] in npc_ids: err(path(w, 'id'), f'{t["id"]} is already the id of "{npc_ids[t["id"]]}". Give each entry its own, and never reuse one.'); continue
+    npc_ids[t['id']] = key
+    kind = {'tutor': 't', 'trade': 'x', 'gift': 'g', 'shop': 's', 'item': 'i', 'found': 'f'}[t['kind']]
+    o = {'i': VG * 1000 + t['id'], 'g': VG, 'k': kind, 'pl': plain(t['place'])}
+    for a_, b_ in (('spot', 'sp'), ('name', 'nm'), ('who', 'who'), ('need', 'need'), ('note', 'note'), ('level', 'lv'), ('nick', 'nick'), ('wants_text', 'wt'), ('price', '$'), ('currency', 'cur')):
+        if t.get(a_): o[b_] = plain(t[a_]) if isinstance(t[a_], str) else t[a_]
+    if t.get('egg'): o['egg'] = 1
+    need = {'t': 'moves', 'x': 'gives', 'g': 'gives', 's': 'items', 'i': 'items', 'f': 'items'}[kind]
+    if not t.get(need): err(w, f'a {t["kind"]} needs "{need}".'); continue
+    ok = True
+    if kind == 't':
+        if t.get('pay'): o['pay'] = npc_item(t['pay'], path(w, 'pay'))
+        o['m'] = [[move_ref(m, path(w, 'moves', m)), c] for m, c in t['moves'].items()]
+        ok = all(x[0] is not None for x in o['m']) and o.get('pay', 0) is not None
+    elif kind in 'sif':
+        o['it'] = [[npc_item(n_, path(w, 'items', n_)), *(c if isinstance(c, list) else [c] if kind == 's' else [0, plain(c)] if c else [0])] for n_, c in t['items'].items()]
+        ok = all(x[0] is not None for x in o['it'])
+    else:
+        o['p'] = [poke_ref(x, path(w, 'gives')) for x in t['gives']]
+        if t.get('wants'): o['w'] = [poke_ref(x, path(w, 'wants')) for x in t['wants']]
+        if t.get('item'): o['it'] = npc_item(t['item'], path(w, 'item'))
+        ok = None not in o['p'] + o.get('w', []) and o.get('it', 0) is not None
+    if ok: npcs_out.append(o)
+if npcs_out: files['npcs.json'] = sorted(npcs_out, key=lambda o: o['i'])
 files['items.json'] = {'per': D_ITEMS.get('per', 400), 'vgs': [], 'pk': D_ITEMS['pk'], 'cat': {k2: v for k2, v in D_ITEMS['cat'].items() if k2 in cats}, 'list': items_out}
 if PACK.get('calc'):
     files['sd.json'] = {str(i): D_SD[str(i)] for i in POKE if str(i) in D_SD}
@@ -1114,7 +1150,7 @@ other = collections.Counter(learn_why[i]['level'].split(' (')[0] for i in POKE i
 if other: print('  Move lists taken from another game because the base game lacks the Pokémon: ' + ', '.join(f'{g} ×{n}' for g, n in other.most_common()))
 if sum(dropped_machine.values()): print(f'  {sum(dropped_machine.values())} inherited machine moves left out (the move is not on a machine in this pack), on {len(dropped_machine)} Pokémon')
 if IDS != ids_before: print(f'  ids.json: {len(IDS) - len(ids_before)} new id(s) given. Commit ids.json.')
-print('  not in the pack: NPCs (gifts, trades, shops, tutors\' places), older wordings, pictures of new Pokémon' + ('' if PACK.get('calc') else ', calculators'))
+print('  not in the pack: ' + ('' if npcs_out else 'NPCs (hack/npcs.json: gifts, trades, shops, tutors\' places), ') + 'older wordings, pictures of new Pokémon' + ('' if PACK.get('calc') else ', calculators'))
 if WARNINGS:
     print(f'\n{len(WARNINGS)} warning{"s" if len(WARNINGS) != 1 else ""}:')
     for w in WARNINGS: print('  ' + w)

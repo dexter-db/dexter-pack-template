@@ -330,6 +330,36 @@ chance, left out when unknown.
 `{}` on an official item the base game lacks brings it in with its official data. `null` removes one.
 TMs and HMs are not items here: they come from `machines.json`.
 
+## npcs.json
+
+People and places worth knowing: move tutors, in-game trades, gift Pokémon, shops, people who give items, and
+items found at a place. **Nothing is inherited**: a hack moves its NPCs, so a pack has the ones written here and
+no others. Keyed by any label of your own.
+
+```json
+{
+  "pond-tutor": {"id": 1, "kind": "tutor", "place": "Example Town", "spot": "House by the pond",
+                 "need": "After the first Gym", "moves": {"Sample Strike": 0, "Mimic": 2000}},
+  "town-trade": {"id": 2, "kind": "trade", "place": "Example Town", "gives": ["Dunsparce"], "wants": ["Butterfree"]},
+  "route-1":    {"id": 5, "kind": "found", "place": "Route 1", "items": {"TM34": "Behind the cut tree", "Potion": null}}
+}
+```
+
+| Field | |
+|---|---|
+| `id` | Required. 1–999, unique, **never reused or renumbered**: the app's link to the entry is built from it. |
+| `kind` | Required. `tutor`, `trade`, `gift`, `shop`, `item` (a person who gives items) or `found` (items lying at a place; these have a page and show on the item's page, but are not listed among the NPCs). A static encounter is a `gift` with a `note` saying so. |
+| `place`, `spot`, `name`, `need`, `note` | Where (required), the building or part of it, the person's name, a condition, anything else. |
+| tutor | `moves` {move: cost, 0 when free}; the cost is in `pay` (an item), or `currency` (`"BP"`), or money. `who`: which Pokémon, in words. |
+| trade | `gives` [Pokémon], `wants` [Pokémon] or `wants_text`, `level`, `nick`, `item` (held). |
+| gift | `gives` [Pokémon], `level`, `egg`, `price` (money, or in `currency`), `item` (held). |
+| shop | `items` {item: price} or {item: [price, note]}; `currency` when not money. |
+| item, found | `items` {item: a note, or null}. |
+
+A TM or HM is written by its label (`"TM34"`). Every Pokémon, move and item named must be in the pack; the build
+says which is not. Sources for this file (location guides, wikis) are rarely complete: say in `notes.md` which
+kinds it covers.
+
 ## notes.md
 
 Optional. Every line starting with `- ` is shown on the pack's page under **Limits**. Write what the
@@ -339,7 +369,6 @@ pack does not cover and every guess you made.
 
 The pack format has room for these; the hack files do not:
 
-- **People and places**: tutors' locations, in-game trades and gifts as NPCs, shops, item givers
   (Dexter's `npcs.json`). A gift can be listed as an encounter with method `Gift`.
 - **Pictures**: a new Pokémon or item borrows an official picture or is blank.
 - **A regional Pokédex of the hack's own**, and names in other languages.
