@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "hack/encounters.json",
+ "description": "Where Pokémon are found: place, then method, then the Pokémon.",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "$comment": {
+   "type": "string"
+  },
+  "$replace": {
+   "type": "boolean",
+   "description": "true: forget the base game's encounters; only the places in this file exist."
+  }
+ },
+ "additionalProperties": {
+  "oneOf": [
+   {
+    "type": "object",
+    "description": "A place: method name to list of Pokémon. Dexter's own method names: \"Grass / cave\", \"Surf\", \"Old rod\", \"Good rod\", \"Super rod\", \"Rock smash\", \"Gift\", \"Trade\"; add \" · Day\" and the like for variants.",
+    "additionalProperties": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "pokemon"
+      ],
+      "properties": {
+       "pokemon": {
+        "type": "string",
+        "minLength": 1
+       },
+       "levels": {
+        "oneOf": [
+         {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "one level"
+         },
+         {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 100
+          },
+          "description": "[lowest, highest]"
+         }
+        ]
+       },
+       "rate": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Percent chance. Leave out if unknown."
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "null",
+    "description": "null: the place does not exist in the hack"
+   }
+  ]
+ }
+}

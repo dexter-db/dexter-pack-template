@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/abilities.schema.json",
+
+  "Thick Hide": {
+    "new": true,
+    "effect": "Halves the damage taken from Fire- and Ice-type moves.",
+    "description": "An invented ability. Its hide blocks heat and cold."
+  },
+  "Dust Cloud": {
+    "new": true,
+    "like": "Shield Dust"
+  },
+  "Serene Grace": {
+    "description": "Promotes added effects. (Example of a changed description.)"
+  }
+}

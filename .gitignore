@@ -1,0 +1,9 @@
+# Dexter's data, downloaded by scripts/build_pack.py
+.dexter/
+# built: the pack, its summary, its page (GitHub Actions builds and publishes them)
+dist/
+site/
+# sources an importer downloads
+.sources/
+__pycache__/
+*.pyc

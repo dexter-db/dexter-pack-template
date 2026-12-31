@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/moves.schema.json",
+
+  "Cut": {"type": "Grass", "power": 60, "accuracy": 100},
+  "Sample Strike": {
+    "new": true,
+    "type": "Ground",
+    "category": "physical",
+    "power": 85,
+    "accuracy": 95,
+    "pp": 10,
+    "effect_chance": 20,
+    "effect": "Has a 20% chance to lower the target's Speed by one stage.",
+    "description": "An invented move. It may lower the foe's Speed.",
+    "flags": ["contact", "protect", "mirror"]
+  }
+}

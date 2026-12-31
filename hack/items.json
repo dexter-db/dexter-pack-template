@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/items.schema.json",
+
+  "Silver Powder": {"price": 500},
+  "Sample Charm": {
+    "new": true,
+    "category": "Held items",
+    "description": "An invented held item. It does nothing.",
+    "price": 1000,
+    "icon_of": "Amulet Coin"
+  },
+  "Tea": null
+}

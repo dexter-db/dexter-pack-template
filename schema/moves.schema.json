@@ -1,0 +1,135 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "hack/moves.json",
+ "description": "Moves that differ from the official data, new moves, and moves the hack does not have (null). Keys are move names.",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "$comment": {
+   "type": "string"
+  }
+ },
+ "additionalProperties": {
+  "oneOf": [
+   {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "new": {
+      "type": "boolean",
+      "description": "true for a move the official games do not have. Then type, category and pp are required, and effect or description."
+     },
+     "type": {
+      "enum": [
+       "Normal",
+       "Fighting",
+       "Flying",
+       "Poison",
+       "Ground",
+       "Rock",
+       "Bug",
+       "Ghost",
+       "Steel",
+       "Fire",
+       "Water",
+       "Grass",
+       "Electric",
+       "Psychic",
+       "Ice",
+       "Dragon",
+       "Dark",
+       "Fairy"
+      ]
+     },
+     "category": {
+      "enum": [
+       "physical",
+       "special",
+       "status"
+      ]
+     },
+     "power": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1,
+      "description": "null for none or varies."
+     },
+     "accuracy": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1,
+      "maximum": 100,
+      "description": "null: never misses."
+     },
+     "pp": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "priority": {
+      "type": "integer",
+      "minimum": -7,
+      "maximum": 7
+     },
+     "effect_chance": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1,
+      "maximum": 100
+     },
+     "target": {
+      "type": "string",
+      "description": "Free text; Dexter uses e.g. \"Selected Pokémon\", \"All opponents\", \"User\"."
+     },
+     "effect": {
+      "type": "string",
+      "description": "What it does, in one line. This is the line lists show."
+     },
+     "description": {
+      "type": "string",
+      "description": "The in-game description."
+     },
+     "flags": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "contact",
+        "sound",
+        "punch",
+        "bite",
+        "pulse",
+        "bullet",
+        "slicing",
+        "wind",
+        "powder",
+        "dance",
+        "charge",
+        "recharge",
+        "defrost",
+        "bypasssub",
+        "protect",
+        "reflectable",
+        "snatch",
+        "mirror",
+        "gravity",
+        "heal"
+       ]
+      },
+      "description": "Replaces the move's flags."
+     }
+    }
+   },
+   {
+    "type": "null",
+    "description": "null: the hack does not have this move"
+   }
+  ]
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "hack/learnsets.json",
+ "description": "Move lists that differ. Keys are Pokémon names; under each, one entry per method that changes.",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "$comment": {
+   "type": "string"
+  }
+ },
+ "additionalProperties": {
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+   "level": {
+    "oneOf": [
+     {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "prefixItems": [
+        {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 100
+        },
+        {
+         "type": "string",
+         "minLength": 1
+        }
+       ],
+       "items": false,
+       "description": "[level, \"Move\"]. Level 0: learned on evolving."
+      },
+      "description": "a list: replaces the whole list"
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "{\"add\": [...], \"remove\": [...]}: changes the inherited list",
+      "properties": {
+       "add": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "prefixItems": [
+          {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 100
+          },
+          {
+           "type": "string",
+           "minLength": 1
+          }
+         ],
+         "items": false,
+         "description": "[level, \"Move\"]. Level 0: learned on evolving."
+        }
+       },
+       "remove": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "machine": {
+    "oneOf": [
+     {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "a list: replaces the whole list"
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "{\"add\": [...], \"remove\": [...]}: changes the inherited list",
+      "properties": {
+       "add": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "remove": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "tutor": {
+    "oneOf": [
+     {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "a list: replaces the whole list"
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "{\"add\": [...], \"remove\": [...]}: changes the inherited list",
+      "properties": {
+       "add": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "remove": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "egg": {
+    "oneOf": [
+     {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "a list: replaces the whole list"
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "{\"add\": [...], \"remove\": [...]}: changes the inherited list",
+      "properties": {
+       "add": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "remove": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "copy": {
+    "type": "string",
+    "description": "Start from another Pokémon's finished lists instead of this one's inherited lists."
+   }
+  }
+ }
+}

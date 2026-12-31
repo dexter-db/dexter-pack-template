@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/learnsets.schema.json",
+
+  "Butterfree": {
+    "level": {"add": [[30, "Psychic"]], "remove": ["Whirlwind"]},
+    "tutor": {"add": ["Signal Beam"]}
+  },
+  "Dunsparce": {
+    "level": [[1, "Rage"], [4, "Defense Curl"], [11, "Glare"], [14, "Spite"], [21, "Pursuit"], [24, "Screech"], [31, "Take Down"], [34, "Flail"], [41, "Endeavor"]]
+  },
+  "Testadon": {
+    "copy": "Dunsparce",
+    "level": {"add": [[0, "Sample Strike"], [48, "Earthquake"]]}
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/encounters.schema.json",
+  "$replace": true,
+
+  "Sample Meadow": {
+    "Grass / cave": [
+      {"pokemon": "Caterpie", "levels": [3, 5], "rate": 40},
+      {"pokemon": "Pidgey", "levels": [3, 5], "rate": 40},
+      {"pokemon": "Munchlax", "levels": 4, "rate": 15},
+      {"pokemon": "Dunsparce", "levels": [5, 6], "rate": 5}
+    ],
+    "Gift": [
+      {"pokemon": "Eevee", "levels": 5}
+    ]
+  },
+  "Sample Cave 1F": {
+    "Grass / cave": [
+      {"pokemon": "Zubat", "levels": [8, 11], "rate": 60},
+      {"pokemon": "Geodude", "levels": [8, 10], "rate": 35},
+      {"pokemon": "Dunsparce", "levels": 12, "rate": 5}
+    ],
+    "Rock smash": [
+      {"pokemon": "Geodude", "levels": [10, 15], "rate": 100}
+    ]
+  }
+}

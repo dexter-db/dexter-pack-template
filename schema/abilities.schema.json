@@ -1,0 +1,40 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "hack/abilities.json",
+ "description": "Abilities whose text differs, and new ones. Keys are ability names.",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "$comment": {
+   "type": "string"
+  }
+ },
+ "additionalProperties": {
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+   "new": {
+    "type": "boolean",
+    "description": "true for an ability the official games do not have. Then give effect, or like."
+   },
+   "like": {
+    "type": "string",
+    "description": "New ability only: an existing ability it works exactly like. Its text is used where none is given."
+   },
+   "effect": {
+    "type": "string",
+    "description": "What it does, in one line."
+   },
+   "details": {
+    "type": "string",
+    "description": "The longer explanation on the ability's page."
+   },
+   "description": {
+    "type": "string",
+    "description": "The in-game description."
+   }
+  }
+ }
+}

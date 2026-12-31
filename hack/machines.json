@@ -1,0 +1,6 @@
+{
+  "$schema": "../schema/machines.schema.json",
+
+  "TM34": {"move": "Sample Strike", "learners": ["Sandshrew", "Sandslash", "Dunsparce", "Testadon"]},
+  "TM05": {"move": "Rock Slide", "learners": "official"}
+}

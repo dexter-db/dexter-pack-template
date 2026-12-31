@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/pack.schema.json",
+  "id": "example",
+  "name": "Example Version",
+  "short": "Ex",
+  "version": "1.0",
+  "vg": 1999,
+  "gen": 3,
+  "base": "firered-leafgreen",
+  "calc": false,
+  "catch": false,
+  "description": "An invented hack that exists only to show how a Dexter pack is written. Every change in it is made up.",
+  "roster": {
+    "include": ["Munchlax"],
+    "exclude": ["Attack Deoxys", "Defense Deoxys"]
+  },
+  "credits": [
+    {
+      "what": "PLACEHOLDER: what you took from this source (e.g. base stats and learnsets)",
+      "who": "PLACEHOLDER: its author",
+      "url": "https://example.com/the-source",
+      "terms": "PLACEHOLDER: its licence, or the terms you were given"
+    }
+  ]
+}

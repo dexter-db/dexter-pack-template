@@ -1,0 +1,69 @@
+# Builds the pack, checks it, makes its web page, and publishes both to GitHub Pages at
+# https://<owner>.github.io/<repo>/ (the pack itself at …/<id>.dexpack).
+#
+# Runs on every push to main and on demand. On a pull request it builds and checks but does not publish.
+# The run fails, and nothing is published, if the hack files have an error or the check finds one.
+#
+# Needs no secrets. One setting, once: in the repository's Settings → Pages, set Source to "GitHub Actions".
+name: Build and publish the pack
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      # Dexter's data is downloaded from the live site; the pack is stamped with the commit's date, so
+      # building the same commit twice gives the same file.
+      - name: Build the pack
+        run: python3 scripts/build_pack.py --built "$(git log -1 --format=%cs)"
+
+      - name: Check the pack
+        run: python3 scripts/check_pack.py dist/*.dexpack
+
+      # A new Pokémon, move, ability or item gets its id from ids.json. If the build had to add one, the
+      # file in the repository is out of date: build locally and commit ids.json, so ids never change.
+      - name: ids.json must be committed
+        run: test -z "$(git status --porcelain -- ids.json)" || { echo "ids.json changed in the build: build locally and commit it"; exit 1; }
+
+      - name: Make the page
+        run: python3 scripts/build_page.py
+
+      - name: Upload the site folder
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

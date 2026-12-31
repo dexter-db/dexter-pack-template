@@ -1,0 +1,67 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "hack/machines.json",
+ "description": "TMs and HMs that differ. Keys are labels as shown (\"TM05\", \"HM03\").",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "$comment": {
+   "type": "string"
+  },
+  "$replace": {
+   "type": "boolean",
+   "description": "true: forget the base game's machines; only the ones in this file exist."
+  }
+ },
+ "additionalProperties": {
+  "oneOf": [
+   {
+    "oneOf": [
+     {
+      "type": "string",
+      "minLength": 1,
+      "description": "a move name"
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "move"
+      ],
+      "description": "{\"move\": ..., \"learners\": ...}",
+      "properties": {
+       "move": {
+        "type": "string",
+        "minLength": 1
+       },
+       "learners": {
+        "oneOf": [
+         {
+          "enum": [
+           "official"
+          ],
+          "description": "\"official\": every Pokémon that learns the move by TM, HM or tutor in any official game"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1
+          },
+          "description": "a list of Pokémon names"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "null",
+    "description": "null: the hack does not have this machine"
+   }
+  ]
+ }
+}

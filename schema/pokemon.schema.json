@@ -1,0 +1,273 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "hack/pokemon.json",
+ "description": "Pokémon that differ from the official data, and new ones. Keys are Pokémon names as Dexter shows them (\"Charizard\", \"Alolan Raichu\").",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "$comment": {
+   "type": "string"
+  }
+ },
+ "additionalProperties": {
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+   "new": {
+    "type": "boolean",
+    "description": "true for a Pokémon the official games do not have. Then types, stats (all six) and abilities are required."
+   },
+   "types": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 2,
+    "items": {
+     "enum": [
+      "Normal",
+      "Fighting",
+      "Flying",
+      "Poison",
+      "Ground",
+      "Rock",
+      "Bug",
+      "Ghost",
+      "Steel",
+      "Fire",
+      "Water",
+      "Grass",
+      "Electric",
+      "Psychic",
+      "Ice",
+      "Dragon",
+      "Dark",
+      "Fairy"
+     ]
+    },
+    "description": "One or two types."
+   },
+   "stats": {
+    "type": "object",
+    "description": "Base stats. Give only the ones that change (all six for a new Pokémon).",
+    "additionalProperties": false,
+    "properties": {
+     "hp": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "attack": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "defense": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "sp_atk": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "sp_def": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "speed": {
+      "type": "integer",
+      "minimum": 1
+     }
+    }
+   },
+   "abilities": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 2,
+    "items": {
+     "type": "string",
+     "minLength": 1
+    },
+    "description": "The ordinary abilities (one or two), by name. Replaces the list."
+   },
+   "hidden_ability": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "description": "The hidden ability, or null for none."
+   },
+   "held_items": {
+    "type": "array",
+    "description": "Items held in the wild. Replaces the inherited list; [] for none.",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "item",
+      "chance"
+     ],
+     "properties": {
+      "item": {
+       "type": "string",
+       "minLength": 1
+      },
+      "chance": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100
+      }
+     }
+    }
+   },
+   "ev_yield": {
+    "type": "object",
+    "description": "EV yield. Stats not given are 0.",
+    "additionalProperties": false,
+    "properties": {
+     "hp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "attack": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "defense": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "sp_atk": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "sp_def": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "speed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+     }
+    }
+   },
+   "base_exp": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "height_m": {
+    "type": "number",
+    "minimum": 0
+   },
+   "weight_kg": {
+    "type": "number",
+    "minimum": 0
+   },
+   "catch_rate": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 255,
+    "description": "Species-wide: set it on the default form."
+   },
+   "female_percent": {
+    "oneOf": [
+     {
+      "enum": [
+       0,
+       12.5,
+       25,
+       50,
+       75,
+       87.5,
+       100
+      ]
+     },
+     {
+      "type": "null",
+      "description": "null: genderless"
+     }
+    ],
+    "description": "Share that is female, or null for genderless. Species-wide."
+   },
+   "egg_groups": {
+    "type": "array",
+    "maxItems": 2,
+    "items": {
+     "enum": [
+      "Monster",
+      "Water 1",
+      "Bug",
+      "Flying",
+      "Field",
+      "Fairy",
+      "Grass",
+      "Human-Like",
+      "Water 3",
+      "Mineral",
+      "Amorphous",
+      "Water 2",
+      "Ditto",
+      "Dragon",
+      "Undiscovered"
+     ]
+    },
+    "description": "Species-wide."
+   },
+   "growth": {
+    "enum": [
+     "slow",
+     "medium",
+     "fast",
+     "medium slow",
+     "erratic",
+     "fluctuating"
+    ],
+    "description": "Growth rate. Species-wide."
+   },
+   "friendship": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 255,
+    "description": "Base friendship. Species-wide."
+   },
+   "egg_cycles": {
+    "type": "integer",
+    "minimum": 0,
+    "description": "Species-wide."
+   },
+   "genus": {
+    "type": "string",
+    "description": "e.g. \"Seed Pokémon\". Species-wide."
+   },
+   "dex_text": {
+    "type": "string",
+    "description": "Pokédex entry. Species-wide."
+   },
+   "legendary": {
+    "type": "boolean"
+   },
+   "mythical": {
+    "type": "boolean"
+   },
+   "baby": {
+    "type": "boolean"
+   },
+   "form_of": {
+    "type": "string",
+    "description": "New Pokémon only: the Pokémon it is a form of. Without it a new Pokémon is a species of its own."
+   },
+   "form": {
+    "type": "string",
+    "description": "New Pokémon only: form label, e.g. \"Delta Form\"."
+   },
+   "sprite_of": {
+    "type": "string",
+    "description": "New Pokémon only: an existing Pokémon whose picture to show. Without it the picture is blank."
+   }
+  }
+ }
+}

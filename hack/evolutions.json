@@ -1,0 +1,6 @@
+{
+  "$schema": "../schema/evolutions.schema.json",
+
+  "Alakazam": {"from": "Kadabra", "how": "Level 40 or Trade"},
+  "Testadon": {"from": "Dunsparce", "how": "Level up knowing Sample Strike"}
+}

@@ -1,0 +1,145 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "hack/pack.json",
+ "description": "What the pack is, which official game it starts from, and who to credit.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "name",
+  "short",
+  "version",
+  "vg",
+  "gen",
+  "base",
+  "credits"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "$comment": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]{1,32}$",
+   "description": "Lower-case letters, digits and \"-\". Names the file (dist/<id>.dexpack); a pack with the same id replaces the one a user already has."
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Full name of the game, as shown in Dexter."
+  },
+  "short": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 5,
+   "description": "Label on the game button. 5 characters at most."
+  },
+  "version": {
+   "type": "string",
+   "minLength": 1,
+   "description": "The hack version this data describes."
+  },
+  "vg": {
+   "type": "integer",
+   "minimum": 1000,
+   "maximum": 199999,
+   "description": "The pack's game id. Any number from 1000 that no other pack you know of uses."
+  },
+  "gen": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 9,
+   "description": "The generation whose rules the hack follows: type chart, stat formula, and the values every unchanged Pokémon, move and ability takes."
+  },
+  "base": {
+   "type": "string",
+   "description": "The official game the hack is built on: learnsets, TMs, items, encounters and Pokédex text are inherited from it. One of the identifiers listed in docs/HACK_FILES.md, e.g. \"firered-leafgreen\"."
+  },
+  "calc": {
+   "type": "boolean",
+   "description": "Offer the damage calculator. Leave false."
+  },
+  "catch": {
+   "type": "boolean",
+   "description": "Offer the catch calculator. Leave false."
+  },
+  "description": {
+   "type": "string",
+   "description": "One sentence for the pack's web page."
+  },
+  "page": {
+   "type": "string",
+   "pattern": "^https://",
+   "description": "Public https address of the built .dexpack, when it is not https://<owner>.github.io/<repo>/<id>.dexpack."
+  },
+  "repo": {
+   "type": "string",
+   "pattern": "^https://",
+   "description": "Address of the pack's source repository, for the page's links."
+  },
+  "roster": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Which Pokémon are in the game. Default: every Pokémon the base game has.",
+   "properties": {
+    "up_to_gen": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9,
+     "description": "Start from every Pokémon and form found in an official game of this generation or earlier, instead of from the base game."
+    },
+    "include": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "Pokémon to add, by name."
+    },
+    "exclude": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "Pokémon to leave out, by name."
+    }
+   }
+  },
+  "credits": {
+   "type": "array",
+   "minItems": 1,
+   "description": "Every source the hack files were made from. Dexter's own sources and the Pokémon notice are added by the build.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "what",
+     "who",
+     "url",
+     "terms"
+    ],
+    "properties": {
+     "what": {
+      "type": "string",
+      "minLength": 1
+     },
+     "who": {
+      "type": "string",
+      "minLength": 1
+     },
+     "url": {
+      "type": "string"
+     },
+     "terms": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ }
+}
