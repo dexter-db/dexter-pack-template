@@ -369,7 +369,6 @@ pack does not cover and every guess you made.
 
 The pack format has room for these; the hack files do not:
 
-  (Dexter's `npcs.json`). A gift can be listed as an encounter with method `Gift`.
 - **Pictures**: a new Pokémon or item borrows an official picture or is blank.
 - **A regional Pokédex of the hack's own**, and names in other languages.
 - **A new type or a changed type chart.** The chart is the official one for `gen`.
