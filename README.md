@@ -89,8 +89,8 @@ Butterfree  (Pokémon, id 12, species 12)
 ## What a pack cannot hold yet
 
 Tutors' places, trades, shops and other NPCs; pictures for new Pokémon; a regional Pokédex of the
-hack's own; new types or a changed type chart; changed battle mechanics (the calculators are off for
-packs). See the end of [docs/HACK_FILES.md](docs/HACK_FILES.md).
+hack's own; new types or a changed type chart; battle rules of the hack's own (the damage calculator follows a generation's official
+rules, and the catch calculator the capture routines Dexter has). See the end of [docs/HACK_FILES.md](docs/HACK_FILES.md).
 
 ## A real, larger pack
 

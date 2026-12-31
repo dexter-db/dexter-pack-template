@@ -60,11 +60,26 @@
   },
   "calc": {
    "type": "boolean",
-   "description": "Offer the damage calculator. Leave false."
+   "description": "Offer the damage calculator: true when the hack's battles follow the rules of the generation in `gen` (the pack's own stats, types and move values are used on top). False when its damage formula is its own."
   },
   "catch": {
-   "type": "boolean",
-   "description": "Offer the catch calculator. Leave false."
+   "enum": [
+    false,
+    true,
+    "cfru"
+   ],
+   "description": "The catch calculator: false (none), true (the official capture rules of `gen`), or the name of an engine's own routine that Dexter has: \"cfru\" (Complete Fire Red Upgrade)."
+  },
+  "mech": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "z",
+     "max",
+     "tera"
+    ]
+   },
+   "description": "Only with calc: which of Z-Moves, Dynamax and Terastallizing the hack has. Without it, the one its generation had."
   },
   "description": {
    "type": "string",

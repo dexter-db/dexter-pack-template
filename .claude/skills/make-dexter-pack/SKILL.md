@@ -32,7 +32,9 @@ Hard rules:
 ## 2. pack.json and CREDITS.md first
 
 Edit `hack/pack.json`: `id` (lower-case, never changed later), `name`, `short` (≤ 5 characters),
-`version`, `vg` (1000–199999, not 1001 or 1999), `gen`, `base`, `calc: false`, `catch: false`,
+`version`, `vg` (1000–199999, not 1001 or 1999), `gen`, `base`, `calc` and `catch` (see `docs/HACK_FILES.md`: `calc: true` only when battles follow `gen`'s
+official rules; `catch` is `false`, `true` or an engine's routine such as `"cfru"`, decided from the hack's
+source or documentation, never guessed),
 `description`, and one `credits` entry per source (`what`, `who`, `url`, `terms`). Replace every
 `PLACEHOLDER` in `CREDITS.md`. The takedown contact is the repository's issues page.
 

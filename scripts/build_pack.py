@@ -397,6 +397,7 @@ for name, e in h_abils.items():
         a = {'i': i, 'n': name, 'g': GEN, 'e': '', 'l': '', 'f': ''}
         WHY['ability'][i].update(i='ids.json', n='hack/abilities.json', g='the pack\'s gen')
         if like:
+            a['like'] = like['i']  # the damage calculator treats it as that ability
             a['e'] = f'Works like {like["n"]}.'; a['l'] = f'Works like {like["n"]}. ' + (like.get('l') or like.get('e') or ''); a['f'] = like.get('f', '')
             for kk in 'elf': WHY['ability'][i][kk] = f'hack/abilities.json: like {like["n"]} ({SRC_VALUES})'
         ABILS[i] = a
@@ -1044,7 +1045,6 @@ files[f'l{VG}.json'] = lfile
 files['items.json'] = {'per': D_ITEMS.get('per', 400), 'vgs': [], 'pk': D_ITEMS['pk'], 'cat': {k2: v for k2, v in D_ITEMS['cat'].items() if k2 in cats}, 'list': items_out}
 if PACK.get('calc'):
     files['sd.json'] = {str(i): D_SD[str(i)] for i in POKE if str(i) in D_SD}
-    warn('pack.json › calc', 'true: the damage calculator works by official rules and only knows official Pokémon, moves and abilities. Leave it false unless the hack changes none of the mechanics.')
 for sh, d in sorted(shards.items()): files[f'p{sh}.json'] = d
 dsrc = D_META.get('src', {})
 credits = [{k2: plain(c[k2]) for k2 in ('what', 'who', 'url', 'terms')} for c in PACK['credits']] + [
@@ -1055,7 +1055,7 @@ credits = [{k2: plain(c[k2]) for k2 in ('what', 'who', 'url', 'terms')} for c in
     {'what': 'Pokémon', 'who': 'Nintendo, Creatures Inc., GAME FREAK inc.', 'url': '',
      'terms': 'Pokémon and all related names are trademarks of their owners. Unofficial, non-commercial fan work; not endorsed by them or by the hack\'s makers.'}]
 pack = collections.OrderedDict([('dexpack', 1), ('id', PID_), ('name', plain(PACK['name'])), ('short', plain(PACK['short'])), ('version', plain(PACK['version'])),
-                                ('built', built), ('vg', VG), ('gen', GEN), ('calc', bool(PACK.get('calc'))), ('catch', PACK['catch'] if isinstance(PACK.get('catch'), str) else bool(PACK.get('catch'))),
+                                ('built', built), ('vg', VG), ('gen', GEN), ('calc', bool(PACK.get('calc'))), *([('mech', PACK['mech'])] if isinstance(PACK.get('mech'), list) else []), ('catch', PACK['catch'] if isinstance(PACK.get('catch'), str) else bool(PACK.get('catch'))),
                                 ('credits', credits), ('files', files)])
 def clean(v):
     """Text in a pack is plain: the app shows it as written, so no angle brackets (inherited text has a few)."""

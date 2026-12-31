@@ -109,7 +109,9 @@ Pokémon, move, ability, item or machine label; repeat `--show` for several).
 | `vg` | The pack's game id: a number from 1000 to 199999. Pick one no other pack you know uses (Unbound has 1001). |
 | `gen` | 1–9. See above. |
 | `base` | One of: `red-blue`, `yellow`, `gold-silver`, `crystal`, `ruby-sapphire`, `emerald`, `firered-leafgreen`, `diamond-pearl`, `platinum`, `heartgold-soulsilver`, `black-white`, `black-2-white-2`, `x-y`, `omega-ruby-alpha-sapphire`, `sun-moon`, `ultra-sun-ultra-moon`, `sword-shield`, `brilliant-diamond-shining-pearl`, `scarlet-violet`. (`python3 scripts/build_pack.py --list games`) |
-| `calc`, `catch` | Leave `false`. Dexter's calculators follow official rules and official data. |
+| `calc` | `true` when the hack's battles follow the rules of the generation in `gen`: the damage calculator then works from the pack's own stats, types and move values. A new move does damage from its power, type and category only; a new ability is left out of the sum unless it is a `like` copy. `false` when the damage formula is the hack's own. |
+| `catch` | The catch calculator: `false` (none), `true` (the official capture rules of `gen`), or an engine's own routine by name. Dexter has `"cfru"` (Complete Fire Red Upgrade). Find out from the hack's source or documentation which it is; when you can't, `false`. |
+| `mech` | Optional, with `calc`: which of Z-Moves, Dynamax and Terastallizing the hack has, e.g. `["z", "max"]`. Without it, the one its generation had. |
 | `description` | Optional. One sentence, shown on the page. |
 | `roster` | Optional. `up_to_gen: N` starts from every Pokémon and form found in an official game of generation N or earlier, instead of from the base game. `include` adds official Pokémon by name; `exclude` removes. A form needs its default form: the build adds a missing one and refuses an excluded one. New Pokémon are in automatically. |
 | `credits` | One per source: `what` you took, `who` made it, `url`, `terms`. Required, at least one. The build adds PokéAPI / Pokémon Showdown / Dexter and the Pokémon notice itself. |
@@ -342,5 +344,5 @@ The pack format has room for these; the hack files do not:
 - **Pictures**: a new Pokémon or item borrows an official picture or is blank.
 - **A regional Pokédex of the hack's own**, and names in other languages.
 - **A new type or a changed type chart.** The chart is the official one for `gen`.
-- **Changed battle mechanics.** Describe them in `effect` text; the calculators stay off.
+- **Changed battle mechanics.** Describe them in `effect` text. The damage calculator follows official rules for `gen`; a capture routine Dexter doesn't have needs adding to Dexter (see its `docs/PACKS.md`).
 - **Evolutions drawn between forms** (said in words instead).
