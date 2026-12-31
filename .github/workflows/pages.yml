@@ -45,7 +45,8 @@ jobs:
       # A new Pokémon, move, ability or item gets its id from ids.json. If the build had to add one, the
       # file in the repository is out of date: build locally and commit ids.json, so ids never change.
       - name: ids.json must be committed
-        run: test -z "$(git status --porcelain -- ids.json)" || { echo "ids.json changed in the build: build locally and commit it"; exit 1; }
+        run: |
+          test -z "$(git status --porcelain -- ids.json)" || { echo "ids.json changed in the build. Build locally and commit it."; exit 1; }
 
       - name: Make the page
         run: python3 scripts/build_page.py
